@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PageTrail · Library Lending Service</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">❦</span><div><h1>PageTrail</h1><small>event-driven library lending · Group 6</small></div></div>
+  <div class="clock" id="clock"></div>
+  <div class="conn" id="conn">● connecting…</div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<nav>
+  <button data-tab="shelf" class="active">Shelf</button>
+  <button data-tab="members">Members</button>
+  <button data-tab="loans">Loans</button>
+  <button data-tab="waitlist">Waitlist</button>
+  <button data-tab="passport">Book Passport</button>
+  <button data-tab="pipeline">Message Pipeline</button>
+</nav>
+
+<main>
+  <div class="panel" id="tab-shelf">
+    <div class="toolbar">
+      <input id="q" placeholder="Search title, author, ISBN…">
+      <select id="genre"><option value="">All genres</option></select>
+      <button id="btnNewBook" class="ghost">+ New book</button>
+    </div>
+    <form id="bookForm" class="card form hidden">
+      <input name="isbn" placeholder="ISBN (13 digits)">
+      <input name="title" placeholder="Title">
+      <input name="author" placeholder="Author">
+      <input name="genre" placeholder="Genre">
+      <input name="publishedYear" type="number" placeholder="Year">
+      <input name="initialCopies" type="number" value="1" min="0" placeholder="Copies">
+      <button>Save</button>
+    </form>
+    <div class="shelf" id="shelf"></div>
+  </div>
+
+  <div class="panel hidden" id="tab-members">
+    <form id="memberForm" class="card form">
+      <input name="fullName" placeholder="Full name"><input name="email" placeholder="Email"><button>Add member</button>
+    </form>
+    <div class="grid" id="members"></div>
+  </div>
+
+  <div class="panel hidden" id="tab-loans">
+    <div class="toolbar">
+      <select id="loanFilter"><option value="OPEN">Open (active + overdue)</option><option value="">Latest 50</option><option value="RETURNED">Returned</option></select>
+    </div>
+    <table><thead><tr><th>#</th><th>Book</th><th>Copy</th><th>Member</th><th>Due</th><th>Status</th><th>Fine</th><th></th></tr></thead><tbody id="loans"></tbody></table>
+  </div>
+
+  <div class="panel hidden" id="tab-waitlist">
+    <table><thead><tr><th>#</th><th>Book</th><th>Member</th><th>Status</th><th>Held copy</th><th>Hold expires</th><th></th></tr></thead><tbody id="reservations"></tbody></table>
+  </div>
+
+  <div class="panel hidden" id="tab-passport">
+    <div class="toolbar"><input id="copyId" type="number" placeholder="Copy id (click a spine's copy chip)"><button id="btnPassport">Open passport</button></div>
+    <div id="passport" class="muted">Every physical copy has its own life story — who read it, for how long, and every event it went through.</div>
+  </div>
+
+  <div class="panel hidden" id="tab-pipeline">
+    <div class="card">
+      <h3>RabbitMQ topology <small class="muted">(live queue depth / consumers)</small></h3>
+      <div class="topology" id="topology"></div>
+      <button id="btnPoison" class="danger">⚠ Send poison message (error-handling demo)</button>
+      <span class="muted"> → retried 3× by q.notifications, then routed to q.dead-letters</span>
+    </div>
+  </div>
+</main>
+
+<aside>
+  <h3>Live event stream <small class="muted">SSE ← q.audit</small></h3>
+  <ul id="feed"></ul>
+</aside>
+
+<dialog id="borrowDlg">
+  <form method="dialog" id="borrowForm">
+    <h3 id="borrowTitle">Borrow</h3>
+    <select id="borrowMember"></select>
+    <div class="row"><button value="borrow">Borrow</button><button value="reserve" class="ghost">Join waitlist</button><button value="cancel" class="ghost">Close</button></div>
+  </form>
+</dialog>
+
+<div id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>

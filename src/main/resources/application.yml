@@ -1,0 +1,72 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: pagetrail
+
+  # ---------- Data layer: PostgreSQL + Hibernate ----------
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/pagetrail}
+    username: ${DATABASE_USER:pagetrail}
+    password: ${DATABASE_PASSWORD:pagetrail}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc.time_zone: UTC
+    show-sql: false
+
+  # ---------- Messaging layer: RabbitMQ ----------
+  # Locally: docker-compose RabbitMQ. In production: CloudAMQP URI, e.g. amqps://user:pass@host/vhost
+  rabbitmq:
+    addresses: ${RABBITMQ_URL:amqp://guest:guest@localhost:5672}
+    listener:
+      simple:
+        concurrency: 1
+        max-concurrency: 1
+        default-requeue-rejected: false   # failed messages go to the dead-letter queue
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 500ms
+          multiplier: 2
+
+# ---------- Domain rules ----------
+pagetrail:
+  # How many real seconds one "library day" lasts.
+  # 86400 = real time. For the live demo use the "demo" profile (1 day = 10 seconds).
+  seconds-per-day: ${SECONDS_PER_DAY:86400}
+  loan-days: 14
+  hold-days: 2
+  max-renewals: 2
+  fine-per-day: 2.50
+  cors-origins: ${CORS_ORIGINS:*}
+  seed-data: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.group6.pagetrail: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+pagetrail:
+  seconds-per-day: 10
