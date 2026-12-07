@@ -1,0 +1,28 @@
+# Local environment: PostgreSQL + RabbitMQ (with management UI at http://localhost:15672, guest/guest)
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pagetrail
+      POSTGRES_USER: pagetrail
+      POSTGRES_PASSWORD: pagetrail
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    ports: ["5672:5672", "15672:15672"]
+
+  app:
+    build: .
+    profiles: ["full"]          # docker compose --profile full up  → also runs the app in a container
+    restart: on-failure       # waits until PostgreSQL and RabbitMQ are ready
+    depends_on: [postgres, rabbitmq]
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/pagetrail
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+      SPRING_PROFILES_ACTIVE: demo
+    ports: ["8080:8080"]
+
+volumes:
+  pgdata:

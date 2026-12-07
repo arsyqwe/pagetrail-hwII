@@ -1,0 +1,21 @@
+# Render Blueprint: free Docker web service for the backend.
+# Set DATABASE_URL / DATABASE_USER / DATABASE_PASSWORD (Neon or Render Postgres) and RABBITMQ_URL (CloudAMQP) in the dashboard.
+services:
+  - type: web
+    name: pagetrail-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: RABBITMQ_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"

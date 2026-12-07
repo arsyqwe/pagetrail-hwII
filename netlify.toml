@@ -1,0 +1,4 @@
+# Netlify: deploys only the static UI. Edit frontend/config.js so PAGETRAIL_API points to the Render URL.
+[build]
+  publish = "frontend"
+  command = ""
