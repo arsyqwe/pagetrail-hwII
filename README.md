@@ -45,16 +45,16 @@ it goes to the first person in the waitlist (`ON_HOLD`) or back to the shelf (`A
 
 ```
 src/main/java/com/group6/pagetrail
-├── api/                ← API layer          (Member 1)  controllers, DTOs, error handler
-├── messaging/          ← Messaging layer    (Member 2)  RabbitConfig, EventPublisher, listeners, SSE
-├── data/               ← Data layer         (Member 3)  entities, repositories (Hibernate / Spring Data JPA)
+├── api/                ← API layer          (@arsyqwe)        controllers, DTOs, error handler
+├── messaging/          ← Messaging layer    (@Cembaytas2334)  RabbitConfig, EventPublisher, listeners, SSE
+├── data/               ← Data layer         (@theUmutAlagoz)  entities, repositories (Hibernate / Spring Data JPA)
 ├── service/            ← business rules (shared; each member owns the services of their flow)
 └── config/             ← properties, CORS, seed data
 frontend/               ← UI (vanilla HTML/CSS/JS), served by Spring Boot and deployable to Netlify
 postman/                ← Postman collection (happy path + error cases)
 ```
 
-> Grading is based on repository activity, so each member should commit the files of their own layer from their own GitHub account.
+The API layer, the services, the frontend and the API validation tests were written by [@arsyqwe](https://github.com/arsyqwe).
 
 ## Running locally
 
